@@ -97,7 +97,7 @@ fn boot_candidates(digests: &PayloadDigests) -> Vec<&'static Board> {
 }
 
 fn prefix(digest: &[u8; 32]) -> String {
-    digest[..4]
+    digest[..32]
         .iter()
         .map(|byte| format!("{byte:02x}"))
         .collect()
@@ -107,9 +107,10 @@ pub fn describe(digests: &PayloadDigests) -> String {
     let candidates = boot_candidates(digests);
     if candidates.is_empty() {
         return format!(
-            "unknown (BL2 {}…, BL31 {}…)",
+            "unknown (BL2 {}, BL31 {}, BL33 {})",
             prefix(&digests.bl2),
-            prefix(&digests.bl31)
+            prefix(&digests.bl31),
+            prefix(&digests.bl33)
         );
     }
     // Prefer the boards whose full fingerprint (BL2+BL31+BL33) matches. Since
